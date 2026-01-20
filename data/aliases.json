@@ -1,0 +1,35 @@
+{
+  "provinces": [
+    {
+      "id": "thai-nguyen",
+      "name": "Thái Nguyên",
+      "aliases": ["thai nguyen", "tn", "tng"]
+    }
+  ],
+  "schools": [
+    {
+      "id": "ictu",
+      "name": "Trường Đại học Công nghệ Thông tin và Truyền thông - ĐH Thái Nguyên",
+      "province_id": "thai-nguyen",
+      "aliases": ["ictu", "cong nghe thong tin va truyen thong", "truong cntt va truyen thong thai nguyen", "dh cntt va truyen thong thai nguyen"]
+    },
+    {
+      "id": "tnut",
+      "name": "Đại học Kỹ thuật Công nghiệp - ĐH Thái Nguyên",
+      "province_id": "thai-nguyen",
+      "aliases": ["tnut", "ky thuat cong nghiep thai nguyen", "dai hoc ky thuat cong nghiep thai nguyen", "truong cong nghiep thai nguyen", "cong nghiep thai nguyen"]
+    }
+  ],
+  "majors": [
+    {
+      "id": "cntt",
+      "name": "Công nghệ Thông tin",
+      "aliases": ["cntt", "it", "cong nghe thong tin", "cong nghe tt", "công nghệ thông tin"]
+    }
+  ],
+  "defaults": {
+    "thai-nguyen": {
+      "cntt": "ictu"
+    }
+  }
+}

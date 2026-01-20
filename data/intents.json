@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "school_id": "ictu",
+      "major_id": "cntt",
+      "year": 2024,
+      "methods": {
+        "THPT": 25.0
+      },
+      "tuition": "15 - 20 triệu / năm"
+    },
+    {
+      "school_id": "tnut",
+      "major_id": "cntt",
+      "year": 2024,
+      "methods": {
+        "THPT": 24.5,
+        "HOC_BA": 26.0
+      },
+      "tuition": "15 - 20 triệu / năm"
+    }
+  ]
+}
