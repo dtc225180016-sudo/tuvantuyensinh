@@ -1,35 +1,59 @@
+import React, { createContext, useEffect, useMemo, useState } from "react";
 
-import React, { createContext, useState, ReactNode } from 'react';
-import type { User } from '../types';
+export type User = {
+  id: string;
+  email: string;
+  role: string;
+};
 
-interface AuthContextType {
+type AuthContextValue = {
   user: User | null;
-  login: (user: User) => void;
+  isAuthenticated: boolean;
+  isHydrating: boolean; // ✅ thêm: đang khôi phục session từ localStorage
+  login: (u: User) => void;
   logout: () => void;
-}
+};
 
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-interface AuthProviderProps {
-  children: ReactNode;
-}
+const STORAGE_KEY = "edubot_auth_user";
 
-export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [isHydrating, setIsHydrating] = useState(true);
 
-  const login = (userData: User) => {
-    setUser(userData);
-    // In a real app, you'd also save a token to localStorage
+  // ✅ Load từ localStorage khi refresh (trước khi ProtectedRoute quyết định redirect)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setUser(JSON.parse(raw));
+    } catch {
+      // ignore
+    } finally {
+      setIsHydrating(false);
+    }
+  }, []);
+
+  const login = (u: User) => {
+    setUser(u);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
   };
 
   const logout = () => {
     setUser(null);
-    // And remove the token from localStorage
+    localStorage.removeItem(STORAGE_KEY);
   };
 
-  return (
-    <AuthContext.Provider value={{ user, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      user,
+      isAuthenticated: !!user,
+      isHydrating,
+      login,
+      logout,
+    }),
+    [user, isHydrating]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

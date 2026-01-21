@@ -28,16 +28,16 @@ const App: React.FC = () => {
               <Route path="/faq" element={<FAQPage />} />
               <Route path="/consultation" element={<ConsultationPage />} />
               <Route path="/login" element={<LoginPage />} />
-              
-              <Route 
-                path="/admin" 
+
+              <Route
+                path="/admin"
                 element={
                   <ProtectedRoute>
                     <AdminDashboard />
                   </ProtectedRoute>
-                } 
+                }
               />
-              
+
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </Suspense>

@@ -60,7 +60,7 @@ const LoginPage: React.FC = () => {
               />
             </div>
           </div>
-          
+
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
           <div>
